@@ -1693,14 +1693,40 @@ document.getElementById("homeworkForm").addEventListener("submit", function(even
         dueDate: document.getElementById("homeworkDueDate").value
     };
 
+    if (editingHomeworkId !== null) {
+
+    const index = homeworkRecords.findIndex(function(item) {
+        return item.id === editingHomeworkId;
+    });
+
+    if (index !== -1) {
+        homeworkRecords[index] = {
+            ...newHomework,
+            id: editingHomeworkId
+        };
+    }
+
+    editingHomeworkId = null;
+
+    const submitButton = document.querySelector(
+        '#homeworkForm button[type="submit"]'
+    );
+
+    if (submitButton) {
+        submitButton.textContent = "Add Homework";
+    }
+
+    alert("Homework updated successfully!");
+
+} else {
+
     homeworkRecords.push(newHomework);
 
-    saveHomework();
-
-    this.reset();
-
     alert("Homework added successfully!");
-});
+}
+
+saveHomework();
+this.reset();
 
 
 // Load Saved Homework
