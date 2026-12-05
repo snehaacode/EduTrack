@@ -1610,6 +1610,34 @@ function displayHomework() {
 
         const actionCell = document.createElement("td");
 
+
+const editButton = document.createElement("button");
+editButton.textContent = "Edit";
+
+editButton.addEventListener("click", function() {
+    document.getElementById("homeworkTitle").value = homework.title;
+    document.getElementById("homeworkSubject").value = homework.subject;
+    document.getElementById("homeworkClass").value = homework.className;
+    document.getElementById("homeworkDescription").value = homework.description;
+    document.getElementById("homeworkDueDate").value = homework.dueDate;
+
+    editingHomeworkId = homework.id;
+
+    const submitButton = document.querySelector(
+        '#homeworkForm button[type="submit"]'
+    );
+
+    if (submitButton) {
+        submitButton.textContent = "Update Homework";
+    }
+
+    document.getElementById("homeworkTitle").focus();
+});
+
+actionCell.appendChild(editButton);
+
+
+
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
 
