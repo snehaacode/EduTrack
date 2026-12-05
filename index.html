@@ -1580,6 +1580,9 @@ try {
 }
 
 
+let editingHomeworkId = null;
+
+
 // Display Homework
 
 function displayHomework() {
@@ -1615,12 +1618,6 @@ function displayHomework() {
             homeworkRecords = homeworkRecords.filter(function(item) {
                 return item.id !== homework.id;
             });
-
-
-
-let editingHomeworkId = null;
-
-
 
 
             saveHomework();
